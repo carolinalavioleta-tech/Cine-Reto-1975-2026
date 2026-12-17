@@ -1,0 +1,8 @@
+{
+  "name": "Remix CINE RETO — 1975–2026",
+  "description": "Plataforma interactiva de juegos, historia y cultura sobre más de 50 años de cine español desde la Transición hasta la actualidad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

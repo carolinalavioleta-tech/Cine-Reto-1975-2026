@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  /* Edición Pop Madrid (Cream & Vermilion + Klein Cobalt + Albero Gold) */
+  --md-bg: #FFF6E9;
+  --md-surface: #FFFDF9;
+  --md-surface-container: #FBEEDB;
+  --md-surface-high: #F5E2C6;
+  --md-surface-highest: #EDD2AE;
+  --md-on-surface: #1D1114;
+  --md-on-surface-muted: #5C4045;
+  --md-outline: rgba(112, 24, 38, 0.16);
+  --md-outline-strong: rgba(112, 24, 38, 0.30);
+
+  --md-primary: #C81D2B;
+  --md-primary-hover: #A91420;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #FFD9DC;
+  --md-on-primary-container: #7A0B15;
+
+  --md-cobalt: #1844C7;
+  --md-cobalt-container: #DCE5FF;
+  --md-on-cobalt-container: #0C2A88;
+
+  --md-gold-fill: #F2B705;
+  --md-on-gold-fill: #1D1105;
+  --md-gold-text: #8F5B00;
+  --md-gold-container: #FFF0BE;
+
+  --md-emerald: #0B7A54;
+  --md-emerald-container: #D8F5E8;
+  --md-on-emerald-container: #074D35;
+
+  --md-fuchsia: #C2185B;
+  --md-fuchsia-soft: rgba(194, 24, 91, 0.14);
+
+  --md-scrim: rgba(29, 17, 20, 0.65);
+  --md-pattern-ink: rgba(200, 29, 43, 0.055);
+  --md-pattern-dot: rgba(24, 68, 199, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Sala Nocturna (Velvet Warm Black & Almodóvar Crimson/Cobalt/Albero) */
+  --md-bg: #140D10;
+  --md-surface: #1C1317;
+  --md-surface-container: #24181E;
+  --md-surface-high: #2E1F27;
+  --md-surface-highest: #3A2731;
+  --md-on-surface: #FDF6EE;
+  --md-on-surface-muted: #D3C1B5;
+  --md-outline: rgba(255, 232, 218, 0.13);
+  --md-outline-strong: rgba(255, 232, 218, 0.28);
+
+  --md-primary: #DE2636;
+  --md-primary-hover: #C21A29;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: rgba(222, 38, 54, 0.22);
+  --md-on-primary-container: #FFD9DC;
+
+  --md-cobalt: #6F95FF;
+  --md-cobalt-container: rgba(30, 77, 216, 0.28);
+  --md-on-cobalt-container: #DCE5FF;
+
+  --md-gold-fill: #F2B705;
+  --md-on-gold-fill: #1A0E04;
+  --md-gold-text: #F6C945;
+  --md-gold-container: rgba(242, 183, 5, 0.16);
+
+  --md-emerald: #34D399;
+  --md-emerald-container: rgba(16, 185, 129, 0.18);
+  --md-on-emerald-container: #D1FAE5;
+
+  --md-fuchsia: #F472B6;
+  --md-fuchsia-soft: rgba(244, 114, 182, 0.16);
+
+  --md-scrim: rgba(10, 6, 8, 0.8);
+  --md-pattern-ink: rgba(222, 38, 54, 0.065);
+  --md-pattern-dot: rgba(244, 114, 182, 0.09);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--md-bg);
+    color: var(--md-on-surface);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body ::selection {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Motivos gráficos propios inspirados en la cartelería española (vichy & lunares sutiles) */
+.pattern-vichy-subtle {
+  background-image:
+    linear-gradient(90deg, var(--md-pattern-ink) 50%, transparent 50%),
+    linear-gradient(var(--md-pattern-ink) 50%, transparent 50%);
+  background-size: 16px 16px;
+}
+
+.pattern-lunares-subtle {
+  background-image: radial-gradient(var(--md-pattern-dot) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* 3D Flip helpers for Memory Cinematográfico */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes matchSpark {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 183, 5, 0.65);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.25);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    transform: scale(1);
+  }
+}
+
+.animate-match-spark {
+  animation: matchSpark 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
